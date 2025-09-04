@@ -1,0 +1,1440 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🎮 游戏账号管理 - 倒计时备忘录 | Everdream</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#1e3a8a">
+  <style>
+    /* ========== CSS 样式 ========== */
+    
+    /* 基础重置和变量定义 */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    :root {
+      --primary-blue: #2563eb;
+      --primary-dark: #1e3a8a;
+      --success-green: #10b981;
+      --warning-orange: #f59e0b;
+      --danger-red: #ef4444;
+      --neutral-gray: #64748b;
+      --text-light: #e2e8f0;
+      --text-muted: #94a3b8;
+      --glass-bg: rgba(255, 255, 255, 0.1);
+      --glass-border: rgba(255, 255, 255, 0.2);
+      --shadow-light: 0 4px 14px rgba(0, 0, 0, 0.12);
+      --shadow-heavy: 0 8px 32px rgba(0, 0, 0, 0.25);
+    }
+    
+    /* 深色游戏主题背景 */
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #334155 100%);
+      min-height: 100vh;
+      color: var(--text-light);
+      line-height: 1.6;
+    }
+    
+    .container {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+    
+    /* ========== 标题区域 ========== */
+    .header {
+      text-align: center;
+      margin-bottom: 30px;
+      background: var(--glass-bg);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--glass-border);
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: var(--shadow-light);
+    }
+    
+    .main-title {
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--primary-dark);
+      margin-bottom: 6px;
+      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+    }
+    
+    .sub-title {
+      font-size: 14px;
+      font-weight: 400;
+      color: var(--neutral-gray);
+      opacity: 0.8;
+      margin-bottom: 16px;
+    }
+    
+    .header-actions {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    
+    /* ========== 按钮组件系统 ========== */
+    .btn {
+      padding: 10px 20px;
+      border: none;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+    }
+    
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary-blue), var(--primary-dark));
+      color: white;
+      box-shadow: 0 4px 14px rgba(37, 99, 235, 0.25);
+    }
+    
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(37, 99, 235, 0.35);
+    }
+    
+    .btn-secondary {
+      background: var(--glass-bg);
+      color: var(--text-light);
+      border: 1px solid var(--glass-border);
+    }
+    
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.15);
+      transform: translateY(-1px);
+    }
+    
+    .btn-danger {
+      background: linear-gradient(135deg, var(--danger-red), #dc2626);
+      color: white;
+      box-shadow: 0 4px 14px rgba(239, 68, 68, 0.25);
+    }
+    
+    .btn-danger:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(239, 68, 68, 0.35);
+    }
+    
+    .btn:active {
+      transform: scale(0.95);
+    }
+    
+    .btn-sm {
+      padding: 6px 12px;
+      font-size: 12px;
+    }
+    
+    /* ========== 统计面板 ========== */
+    .stats-section {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    
+    .stat-card {
+      background: var(--glass-bg);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--glass-border);
+      border-radius: 12px;
+      padding: 20px;
+      text-align: center;
+      box-shadow: var(--shadow-light);
+      transition: all 0.2s ease;
+    }
+    
+    .stat-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-heavy);
+    }
+    
+    .stat-value {
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--primary-blue);
+      margin-bottom: 4px;
+    }
+    
+    .stat-label {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+    
+    /* ========== 搜索功能区域 ========== */
+    .search-section {
+      background: var(--glass-bg);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--glass-border);
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow-light);
+    }
+    
+    .search-container {
+      position: relative;
+      margin-bottom: 10px;
+    }
+    
+    .search-input {
+      width: 100%;
+      padding: 14px 20px 14px 48px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 2px solid var(--glass-border);
+      border-radius: 12px;
+      color: var(--text-light);
+      font-size: 14px;
+      transition: all 0.2s ease;
+    }
+    
+    .search-input:focus {
+      outline: none;
+      border-color: var(--primary-blue);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.3);
+    }
+    
+    .search-input::placeholder {
+      color: var(--text-muted);
+    }
+    
+    .search-icon {
+      position: absolute;
+      left: 16px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      font-size: 16px;
+    }
+    
+    .search-clear {
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      cursor: pointer;
+      font-size: 16px;
+      padding: 4px;
+      opacity: 0;
+      transition: opacity 0.2s ease;
+    }
+    
+    .search-clear.visible {
+      opacity: 1;
+    }
+    
+    .search-clear:hover {
+      color: var(--text-light);
+    }
+    
+    .search-results {
+      text-align: right;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+    
+    /* ========== 表单区域 ========== */
+    .form-section {
+      background: var(--glass-bg);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--glass-border);
+      border-radius: 16px;
+      padding: 24px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow-light);
+    }
+    
+    .form-title {
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--primary-blue);
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+    
+    .form-group {
+      display: flex;
+      flex-direction: column;
+    }
+    
+    .form-label {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-light);
+      margin-bottom: 6px;
+    }
+    
+    .form-input, .form-select {
+      padding: 12px 16px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 2px solid var(--glass-border);
+      border-radius: 10px;
+      color: var(--text-light);
+      font-size: 14px;
+      transition: all 0.2s ease;
+    }
+    
+    .form-input:focus, .form-select:focus {
+      outline: none;
+      border-color: var(--primary-blue);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.3);
+    }
+    
+    .form-input::placeholder {
+      color: var(--text-muted);
+    }
+    
+    .form-select option {
+      background: #1e293b;
+      color: var(--text-light);
+    }
+    
+    .form-actions {
+      display: flex;
+      gap: 12px;
+      justify-content: flex-end;
+    }
+    
+    /* ========== 账号列表 ========== */
+    .list-section {
+      background: var(--glass-bg);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--glass-border);
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: var(--shadow-light);
+    }
+    
+    .list-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+    
+    .list-title {
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--primary-blue);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    
+    .account-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    
+    .account-card {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--glass-border);
+      border-radius: 12px;
+      padding: 20px;
+      transition: all 0.2s ease;
+    }
+    
+    .account-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-heavy);
+      border-color: rgba(255, 255, 255, 0.3);
+    }
+    
+    .account-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 12px;
+    }
+    
+    .account-info {
+      flex: 1;
+    }
+    
+    .platform-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 500;
+      margin-bottom: 8px;
+    }
+    
+    .platform-steam { background: #1b2838; color: white; }
+    .platform-qq { background: #12b7f5; color: white; }
+    .platform-wechat { background: #07c160; color: white; }
+    .platform-epic { background: #ffffff; color: #000; }
+    .platform-other { background: var(--neutral-gray); color: white; }
+    
+    .account-name {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--text-light);
+      margin-bottom: 6px;
+    }
+    
+    .account-details {
+      font-size: 14px;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+    
+    /* ========== 倒计时状态 ========== */
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 20px;
+      font-size: 13px;
+      font-weight: 500;
+      margin-bottom: 12px;
+    }
+    
+    .status-normal {
+      background: rgba(16, 185, 129, 0.2);
+      color: var(--success-green);
+      border: 1px solid var(--success-green);
+    }
+    
+    .status-warning {
+      background: rgba(245, 158, 11, 0.2);
+      color: var(--warning-orange);
+      border: 1px solid var(--warning-orange);
+      animation: pulse 2s infinite;
+    }
+    
+    .status-danger {
+      background: rgba(239, 68, 68, 0.2);
+      color: var(--danger-red);
+      border: 1px solid var(--danger-red);
+    }
+    
+    .status-celebration {
+      background: rgba(16, 185, 129, 0.2);
+      color: var(--success-green);
+      border: 1px solid var(--success-green);
+      animation: celebration 1.5s infinite;
+    }
+    
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.7; }
+    }
+    
+    @keyframes celebration {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+    }
+    
+    .countdown-timer {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--warning-orange);
+    }
+    
+    .account-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+    }
+    
+    /* ========== 空状态 ========== */
+    .empty-state {
+      text-align: center;
+      padding: 40px 20px;
+      color: var(--text-muted);
+    }
+    
+    .empty-icon {
+      font-size: 48px;
+      margin-bottom: 16px;
+      opacity: 0.5;
+    }
+    
+    .empty-text {
+      font-size: 16px;
+      margin-bottom: 8px;
+    }
+    
+    .empty-subtext {
+      font-size: 14px;
+      opacity: 0.7;
+    }
+    
+    /* ========== 提示消息 ========== */
+    .toast {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      background: var(--glass-bg);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--glass-border);
+      padding: 12px 20px;
+      border-radius: 8px;
+      color: var(--text-light);
+      box-shadow: var(--shadow-heavy);
+      transform: translateX(100%);
+      transition: transform 0.3s ease;
+      z-index: 1000;
+      max-width: 300px;
+    }
+    
+    .toast.show {
+      transform: translateX(0);
+    }
+    
+    .toast.success {
+      border-color: var(--success-green);
+    }
+    
+    .toast.error {
+      border-color: var(--danger-red);
+    }
+    
+    /* ========== 响应式设计 ========== */
+    @media (max-width: 768px) {
+      .container {
+        padding: 16px;
+      }
+      
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+      
+      .form-actions {
+        flex-direction: column;
+      }
+      
+      .form-actions .btn {
+        width: 100%;
+        justify-content: center;
+      }
+      
+      .account-header {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      
+      .account-actions {
+        justify-content: center;
+        margin-top: 16px;
+      }
+      
+      .header-actions {
+        flex-direction: column;
+      }
+      
+      .header-actions .btn {
+        width: 100%;
+        justify-content: center;
+      }
+      
+      .stats-section {
+        grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+      }
+      
+      .list-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+      }
+    }
+    
+    /* ========== 工具类 ========== */
+    .hidden {
+      display: none !important;
+    }
+    
+    .highlight {
+      background: rgba(245, 158, 11, 0.3);
+      padding: 1px 2px;
+      border-radius: 2px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- ========== 标题区域 ========== -->
+    <header class="header">
+      <h1 class="main-title">🎮 游戏账号管理</h1>
+      <p class="sub-title">倒计时备忘录 | Everdream</p>
+      <div class="header-actions">
+        <button class="btn btn-secondary" id="exportBtn">
+          📤 导出数据
+        </button>
+        <label class="btn btn-secondary" for="importFile">
+          📥 导入数据
+        </label>
+        <input type="file" id="importFile" accept="application/json" class="hidden">
+        <button class="btn btn-danger" id="clearBtn">
+          🗑️ 清空全部
+        </button>
+      </div>
+    </header>
+
+    <!-- ========== 统计面板 ========== -->
+    <div class="stats-section">
+      <div class="stat-card">
+        <div class="stat-value" id="totalCount">0</div>
+        <div class="stat-label">总账号</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value" id="normalCount">0</div>
+        <div class="stat-label">正常</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value" id="bannedCount">0</div>
+        <div class="stat-label">封号中</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value" id="warningCount">0</div>
+        <div class="stat-label">即将解封</div>
+      </div>
+    </div>
+
+    <!-- ========== 搜索功能 ========== -->
+    <div class="search-section">
+      <div class="search-container">
+        <span class="search-icon">🔍</span>
+        <input 
+          type="text" 
+          class="search-input" 
+          id="searchInput"
+          placeholder="🔍 搜索游戏平台、账号、密码或备注..."
+        >
+        <button class="search-clear" id="searchClear">❌</button>
+      </div>
+      <div class="search-results" id="searchResults">显示全部账号</div>
+    </div>
+
+    <!-- ========== 添加账号表单 ========== -->
+    <div class="form-section">
+      <h2 class="form-title">➕ 添加游戏账号</h2>
+      
+      <div class="form-grid">
+        <div class="form-group">
+          <label class="form-label">游戏平台</label>
+          <select class="form-select" id="platform">
+            <option value="Steam">🔥 Steam</option>
+            <option value="QQ游戏">💬 QQ游戏</option>
+            <option value="微信游戏">💚 微信游戏</option>
+            <option value="Epic">⚡ Epic</option>
+            <option value="其他">🎮 其他</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">账号名称</label>
+          <input type="text" class="form-input" id="accountName" placeholder="请输入游戏账号">
+        </div>
+      </div>
+      
+      <div class="form-grid">
+        <div class="form-group">
+          <label class="form-label">账号密码</label>
+          <input type="password" class="form-input" id="password" placeholder="请输入密码（可选）">
+        </div>
+        <div class="form-group">
+          <label class="form-label">解封时间</label>
+          <input type="datetime-local" class="form-input" id="unbanTime">
+        </div>
+      </div>
+      
+      <div class="form-group" style="margin-bottom: 20px;">
+        <label class="form-label">备注信息</label>
+        <input type="text" class="form-input" id="note" placeholder="请输入备注（可选）">
+      </div>
+      
+      <div class="form-actions">
+        <button class="btn btn-secondary" id="resetBtn">清空表单</button>
+        <button class="btn btn-primary" id="addBtn">添加账号</button>
+      </div>
+    </div>
+
+    <!-- ========== 账号列表 ========== -->
+    <div class="list-section">
+      <div class="list-header">
+        <h3 class="list-title">📋 账号列表</h3>
+        <button class="btn btn-secondary btn-sm" id="sortBtn">
+          ⏰ 按时间排序
+        </button>
+      </div>
+      
+      <div class="account-list" id="accountList">
+        <!-- 账号卡片将在这里动态生成 -->
+      </div>
+    </div>
+
+    <!-- ========== OEM 标识 ========== -->
+    <footer style="text-align: center; padding: 24px 0; margin-top: 40px; border-top: 1px solid rgba(255, 255, 255, 0.1);">
+      <div style="color: #64748b; font-size: 12px; opacity: 0.7;">
+        Powered by <span style="color: #2563eb; font-weight: 500;">Everdream</span>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    // ========== JavaScript 逻辑 ==========
+    
+    /**
+     * 游戏账号管理系统
+     * 主要功能：账号管理、倒计时显示、搜索过滤
+     */
+    
+    // 全局变量
+    const STORAGE_KEY = 'gameAccountManager_v1';
+    let accounts = [];
+    let editingId = null;
+    let sortAscending = true;
+    
+    // DOM 元素引用
+    const elements = {
+      // 表单元素
+      platform: document.getElementById('platform'),
+      accountName: document.getElementById('accountName'),
+      password: document.getElementById('password'),
+      unbanTime: document.getElementById('unbanTime'),
+      note: document.getElementById('note'),
+      addBtn: document.getElementById('addBtn'),
+      resetBtn: document.getElementById('resetBtn'),
+      
+      // 搜索元素
+      searchInput: document.getElementById('searchInput'),
+      searchClear: document.getElementById('searchClear'),
+      searchResults: document.getElementById('searchResults'),
+      
+      // 列表和统计
+      accountList: document.getElementById('accountList'),
+      totalCount: document.getElementById('totalCount'),
+      normalCount: document.getElementById('normalCount'),
+      bannedCount: document.getElementById('bannedCount'),
+      warningCount: document.getElementById('warningCount'),
+      
+      // 其他操作
+      sortBtn: document.getElementById('sortBtn'),
+      exportBtn: document.getElementById('exportBtn'),
+      importFile: document.getElementById('importFile'),
+      clearBtn: document.getElementById('clearBtn')
+    };
+    
+    /**
+     * 本地存储管理
+     */
+    function loadAccounts() {
+      try {
+        const data = localStorage.getItem(STORAGE_KEY);
+        return data ? JSON.parse(data) : [];
+      } catch (error) {
+        console.error('加载数据失败:', error);
+        return [];
+      }
+    }
+    
+    function saveAccounts() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(accounts));
+      } catch (error) {
+        console.error('保存数据失败:', error);
+        showToast('数据保存失败', 'error');
+      }
+    }
+    
+    /**
+     * 生成唯一ID
+     */
+    function generateId() {
+      return Math.random().toString(36).substr(2, 9) + Date.now().toString(36);
+    }
+    
+    /**
+     * 显示提示消息
+     */
+    function showToast(message, type = 'success') {
+      const toast = document.createElement('div');
+      toast.className = `toast ${type}`;
+      toast.textContent = message;
+      document.body.appendChild(toast);
+      
+      // 显示动画
+      setTimeout(() => toast.classList.add('show'), 100);
+      
+      // 3秒后移除
+      setTimeout(() => {
+        toast.classList.remove('show');
+        setTimeout(() => document.body.removeChild(toast), 300);
+      }, 3000);
+    }
+    
+    /**
+     * 获取平台图标和样式类
+     */
+    function getPlatformInfo(platform) {
+      const platformMap = {
+        'Steam': { icon: '🔥', class: 'platform-steam' },
+        'QQ游戏': { icon: '💬', class: 'platform-qq' },
+        '微信游戏': { icon: '💚', class: 'platform-wechat' },
+        'Epic': { icon: '⚡', class: 'platform-epic' },
+        '其他': { icon: '🎮', class: 'platform-other' }
+      };
+      return platformMap[platform] || platformMap['其他'];
+    }
+    
+    /**
+     * 计算倒计时状态
+     * @param {number} unbanTimestamp - 解封时间戳
+     * @returns {object} 状态信息
+     */
+    function getCountdownStatus(unbanTimestamp) {
+      const now = Date.now();
+      const diff = unbanTimestamp - now;
+      
+      // 已解封或未设置解封时间
+      if (diff <= 0) {
+        // 检查是否为近期解封（24小时内）
+        const hoursSinceUnban = Math.abs(diff) / (1000 * 60 * 60);
+        if (hoursSinceUnban <= 24 && diff > -86400000) { // 24小时内
+          return {
+            status: 'celebration',
+            text: '🎉 恭喜解封！',
+            class: 'status-celebration',
+            urgent: false
+          };
+        }
+        return {
+          status: 'normal',
+          text: '✅ 账号正常',
+          class: 'status-normal',
+          urgent: false
+        };
+      }
+      
+      // 即将解封（24小时内）
+      const hoursRemaining = diff / (1000 * 60 * 60);
+      if (hoursRemaining <= 24) {
+        return {
+          status: 'warning',
+          text: `⏰ ${formatDuration(diff)}后解封`,
+          class: 'status-warning',
+          urgent: true
+        };
+      }
+      
+      // 封号中
+      return {
+        status: 'banned',
+        text: `🚫 还需${formatDuration(diff)}`,
+        class: 'status-danger',
+        urgent: false
+      };
+    }
+    
+    /**
+     * 格式化时间间隔
+     * @param {number} ms - 毫秒数
+     * @returns {string} 格式化的时间字符串
+     */
+    function formatDuration(ms) {
+      const seconds = Math.floor(ms / 1000);
+      const minutes = Math.floor(seconds / 60);
+      const hours = Math.floor(minutes / 60);
+      const days = Math.floor(hours / 24);
+      
+      if (days > 0) {
+        return `${days}天${hours % 24}小时`;
+      } else if (hours > 0) {
+        return `${hours}小时${minutes % 60}分`;
+      } else if (minutes > 0) {
+        return `${minutes}分${seconds % 60}秒`;
+      } else {
+        return `${seconds}秒`;
+      }
+    }
+    
+    /**
+     * 格式化日期时间
+     */
+    function formatDateTime(timestamp) {
+      const date = new Date(timestamp);
+      const year = date.getFullYear();
+      const month = String(date.getMonth() + 1).padStart(2, '0');
+      const day = String(date.getDate()).padStart(2, '0');
+      const hours = String(date.getHours()).padStart(2, '0');
+      const minutes = String(date.getMinutes()).padStart(2, '0');
+      return `${year}-${month}-${day} ${hours}:${minutes}`;
+    }
+    
+    /**
+     * 搜索过滤功能
+     * @param {string} searchTerm - 搜索关键词
+     * @returns {Array} 过滤后的账号列表
+     */
+    function filterAccounts(searchTerm) {
+      if (!searchTerm.trim()) {
+        return accounts;
+      }
+      
+      const term = searchTerm.toLowerCase();
+      return accounts.filter(account => {
+        return (
+          account.platform.toLowerCase().includes(term) ||
+          account.accountName.toLowerCase().includes(term) ||
+          (account.password && account.password.toLowerCase().includes(term)) ||
+          (account.note && account.note.toLowerCase().includes(term))
+        );
+      });
+    }
+    
+    /**
+     * 高亮搜索关键词
+     */
+    function highlightText(text, searchTerm) {
+      if (!searchTerm.trim()) return text;
+      
+      const regex = new RegExp(`(${searchTerm.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')})`, 'gi');
+      return text.replace(regex, '<span class="highlight">$1</span>');
+    }
+    
+    /**
+     * 更新统计数据
+     */
+    function updateStats() {
+      const now = Date.now();
+      let normal = 0, banned = 0, warning = 0;
+      
+      accounts.forEach(account => {
+        const status = getCountdownStatus(account.unbanTime);
+        switch (status.status) {
+          case 'normal':
+          case 'celebration':
+            normal++;
+            break;
+          case 'warning':
+            warning++;
+            break;
+          case 'banned':
+            banned++;
+            break;
+        }
+      });
+      
+      elements.totalCount.textContent = accounts.length;
+      elements.normalCount.textContent = normal;
+      elements.bannedCount.textContent = banned;
+      elements.warningCount.textContent = warning;
+    }
+    
+    /**
+     * 渲染账号列表
+     * @param {Array} accountsToRender - 要渲染的账号数组
+     * @param {string} searchTerm - 搜索关键词（用于高亮）
+     */
+    function renderAccounts(accountsToRender = accounts, searchTerm = '') {
+      const listElement = elements.accountList;
+      
+      // 清空现有内容
+      listElement.innerHTML = '';
+      
+      // 检查是否有账号
+      if (accountsToRender.length === 0) {
+        const isEmpty = accounts.length === 0;
+        listElement.innerHTML = `
+          <div class="empty-state">
+            <div class="empty-icon">${isEmpty ? '🎮' : '🔍'}</div>
+            <div class="empty-text">${isEmpty ? '暂无游戏账号' : '未找到匹配的账号'}</div>
+            <div class="empty-subtext">${isEmpty ? '添加第一个游戏账号开始管理' : '尝试调整搜索关键词'}</div>
+          </div>
+        `;
+        return;
+      }
+      
+      // 渲染账号卡片
+      accountsToRender.forEach(account => {
+        const platformInfo = getPlatformInfo(account.platform);
+        const statusInfo = getCountdownStatus(account.unbanTime);
+        
+        const card = document.createElement('div');
+        card.className = 'account-card';
+        
+        // 处理高亮显示
+        const highlightedName = highlightText(account.accountName, searchTerm);
+        const highlightedPlatform = highlightText(account.platform, searchTerm);
+        const highlightedNote = account.note ? highlightText(account.note, searchTerm) : '';
+        
+        card.innerHTML = `
+          <div class="account-header">
+            <div class="account-info">
+              <div class="platform-badge ${platformInfo.class}">
+                ${platformInfo.icon} ${highlightedPlatform}
+              </div>
+              <div class="account-name">${highlightedName}</div>
+              <div class="account-details">
+                解封时间：${formatDateTime(account.unbanTime)}
+                ${account.note ? `<br>备注：${highlightedNote}` : ''}
+              </div>
+              <div class="status-badge ${statusInfo.class}">
+                ${statusInfo.text}
+              </div>
+            </div>
+          </div>
+          <div class="account-actions">
+            <button class="btn btn-secondary btn-sm" onclick="copyToClipboard('${account.accountName}', '账号')">
+              📋 复制账号
+            </button>
+            ${account.password ? `
+              <button class="btn btn-secondary btn-sm" onclick="copyToClipboard('${account.password}', '密码')">
+                🔑 复制密码
+              </button>
+            ` : ''}
+            <button class="btn btn-secondary btn-sm" onclick="editAccount('${account.id}')">
+              ✏️ 编辑
+            </button>
+            <button class="btn btn-danger btn-sm" onclick="deleteAccount('${account.id}')">
+              🗑️ 删除
+            </button>
+            ${statusInfo.status === 'celebration' ? `
+              <button class="btn btn-primary btn-sm" onclick="markAsNormal('${account.id}')">
+                ✅ 标记正常
+              </button>
+            ` : ''}
+          </div>
+        `;
+        
+        listElement.appendChild(card);
+      });
+    }
+    
+    /**
+     * 复制到剪贴板
+     */
+    function copyToClipboard(text, type) {
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(text).then(() => {
+          showToast(`${type}已复制到剪贴板`);
+        }).catch(() => {
+          fallbackCopyToClipboard(text, type);
+        });
+      } else {
+        fallbackCopyToClipboard(text, type);
+      }
+    }
+    
+    /**
+     * 降级复制方法
+     */
+    function fallbackCopyToClipboard(text, type) {
+      const textArea = document.createElement('textarea');
+      textArea.value = text;
+      document.body.appendChild(textArea);
+      textArea.focus();
+      textArea.select();
+      
+      try {
+        document.execCommand('copy');
+        showToast(`${type}已复制到剪贴板`);
+      } catch (err) {
+        showToast('复制失败，请手动复制', 'error');
+      }
+      
+      document.body.removeChild(textArea);
+    }
+    
+    /**
+     * 添加或更新账号
+     */
+    function addOrUpdateAccount() {
+      // 获取表单数据
+      const platform = elements.platform.value;
+      const accountName = elements.accountName.value.trim();
+      const password = elements.password.value;
+      const unbanTime = elements.unbanTime.value;
+      const note = elements.note.value.trim();
+      
+      // 验证必填字段
+      if (!accountName) {
+        showToast('请输入账号名称', 'error');
+        elements.accountName.focus();
+        return;
+      }
+      
+      if (!unbanTime) {
+        showToast('请选择解封时间', 'error');
+        elements.unbanTime.focus();
+        return;
+      }
+      
+      const unbanTimestamp = new Date(unbanTime).getTime();
+      
+      // 检查时间是否有效
+      if (isNaN(unbanTimestamp)) {
+        showToast('解封时间格式无效', 'error');
+        elements.unbanTime.focus();
+        return;
+      }
+      
+      // 创建或更新账号对象
+      const accountData = {
+        platform,
+        accountName,
+        password,
+        unbanTime: unbanTimestamp,
+        note,
+        createdAt: Date.now()
+      };
+      
+      if (editingId) {
+        // 更新现有账号
+        const index = accounts.findIndex(acc => acc.id === editingId);
+        if (index !== -1) {
+          accounts[index] = { ...accounts[index], ...accountData };
+          showToast('账号信息已更新');
+        }
+        editingId = null;
+        elements.addBtn.textContent = '添加账号';
+      } else {
+        // 添加新账号
+        accountData.id = generateId();
+        accounts.push(accountData);
+        showToast('账号添加成功');
+      }
+      
+      // 保存数据并更新界面
+      saveAccounts();
+      resetForm();
+      updateDisplay();
+    }
+    
+    /**
+     * 编辑账号
+     */
+    function editAccount(id) {
+      const account = accounts.find(acc => acc.id === id);
+      if (!account) return;
+      
+      // 填充表单
+      elements.platform.value = account.platform;
+      elements.accountName.value = account.accountName;
+      elements.password.value = account.password || '';
+      elements.note.value = account.note || '';
+      
+      // 格式化时间为本地时间
+      const date = new Date(account.unbanTime);
+      const localDateTime = new Date(date.getTime() - date.getTimezoneOffset() * 60000)
+        .toISOString().slice(0, 16);
+      elements.unbanTime.value = localDateTime;
+      
+      // 更新按钮状态
+      editingId = id;
+      elements.addBtn.textContent = '更新账号';
+      
+      // 滚动到表单顶部
+      document.querySelector('.form-section').scrollIntoView({ 
+        behavior: 'smooth',
+        block: 'start'
+      });
+      
+      showToast('账号信息已加载到表单');
+    }
+    
+    /**
+     * 删除账号
+     */
+    function deleteAccount(id) {
+      const account = accounts.find(acc => acc.id === id);
+      if (!account) return;
+      
+      if (confirm(`确认删除账号 "${account.accountName}" 吗？\n此操作不可恢复！`)) {
+        accounts = accounts.filter(acc => acc.id !== id);
+        saveAccounts();
+        updateDisplay();
+        showToast('账号已删除');
+      }
+    }
+    
+    /**
+     * 标记为正常状态（针对刚解封的账号）
+     */
+    function markAsNormal(id) {
+      const account = accounts.find(acc => acc.id === id);
+      if (!account) return;
+      
+      // 将解封时间设置为过去，使其显示为正常状态
+      account.unbanTime = Date.now() - 25 * 60 * 60 * 1000; // 25小时前
+      saveAccounts();
+      updateDisplay();
+      showToast('账号状态已更新为正常');
+    }
+    
+    /**
+     * 重置表单
+     */
+    function resetForm() {
+      elements.platform.value = 'Steam';
+      elements.accountName.value = '';
+      elements.password.value = '';
+      elements.unbanTime.value = '';
+      elements.note.value = '';
+      editingId = null;
+      elements.addBtn.textContent = '添加账号';
+    }
+    
+    /**
+     * 排序账号列表
+     */
+    function sortAccounts() {
+      const searchTerm = elements.searchInput.value;
+      let accountsToSort = filterAccounts(searchTerm);
+      
+      accountsToSort.sort((a, b) => {
+        const diff = sortAscending ? a.unbanTime - b.unbanTime : b.unbanTime - a.unbanTime;
+        return diff;
+      });
+      
+      sortAscending = !sortAscending;
+      elements.sortBtn.textContent = sortAscending ? '⏰ 按时间排序 ↑' : '⏰ 按时间排序 ↓';
+      
+      renderAccounts(accountsToSort, searchTerm);
+      updateSearchResults(accountsToSort.length);
+    }
+    
+    /**
+     * 更新搜索结果提示
+     */
+    function updateSearchResults(count) {
+      const searchTerm = elements.searchInput.value.trim();
+      const total = accounts.length;
+      
+      if (!searchTerm) {
+        elements.searchResults.textContent = `显示全部 ${total} 个账号`;
+      } else if (count === 0) {
+        elements.searchResults.textContent = '未找到匹配结果';
+      } else {
+        elements.searchResults.textContent = `找到 ${count} 个账号（共 ${total} 个）`;
+      }
+    }
+    
+    /**
+     * 处理搜索输入
+     */
+    function handleSearch() {
+      const searchTerm = elements.searchInput.value;
+      const filteredAccounts = filterAccounts(searchTerm);
+      
+      // 显示/隐藏清空按钮
+      if (searchTerm.trim()) {
+        elements.searchClear.classList.add('visible');
+      } else {
+        elements.searchClear.classList.remove('visible');
+      }
+      
+      // 更新显示
+      renderAccounts(filteredAccounts, searchTerm);
+      updateSearchResults(filteredAccounts.length);
+    }
+    
+    /**
+     * 清空搜索
+     */
+    function clearSearch() {
+      elements.searchInput.value = '';
+      elements.searchClear.classList.remove('visible');
+      handleSearch();
+    }
+    
+    /**
+     * 导出数据
+     */
+    function exportData() {
+      try {
+        const dataStr = JSON.stringify(accounts, null, 2);
+        const dataBlob = new Blob([dataStr], { type: 'application/json' });
+        
+        const link = document.createElement('a');
+        link.href = URL.createObjectURL(dataBlob);
+        link.download = `游戏账号数据-${formatDateTime(Date.now()).replace(/[: ]/g, '-')}.json`;
+        link.click();
+        
+        URL.revokeObjectURL(link.href);
+        showToast('数据导出成功');
+      } catch (error) {
+        console.error('导出失败:', error);
+        showToast('导出失败', 'error');
+      }
+    }
+    
+    /**
+     * 导入数据
+     */
+    function importData(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        try {
+          const importedData = JSON.parse(e.target.result);
+          
+          if (!Array.isArray(importedData)) {
+            throw new Error('数据格式不正确');
+          }
+          
+          // 验证数据结构
+          const validAccounts = importedData.filter(account => {
+            return account.id && account.platform && account.accountName && account.unbanTime;
+          });
+          
+          if (validAccounts.length === 0) {
+            throw new Error('没有找到有效的账号数据');
+          }
+          
+          // 确认导入
+          const message = `找到 ${validAccounts.length} 个有效账号，是否导入？\n${importedData.length !== validAccounts.length ? '注意：部分数据格式不正确将被忽略' : ''}`;
+          
+          if (confirm(message)) {
+            accounts = validAccounts;
+            saveAccounts();
+            updateDisplay();
+            showToast(`成功导入 ${validAccounts.length} 个账号`);
+          }
+        } catch (error) {
+          console.error('导入失败:', error);
+          showToast('导入失败：' + error.message, 'error');
+        }
+      };
+      
+      reader.readAsText(file);
+      event.target.value = ''; // 清空文件选择器
+    }
+    
+    /**
+     * 清空所有数据
+     */
+    function clearAllData() {
+      if (confirm('确认清空所有账号数据吗？\n此操作不可恢复！')) {
+        accounts = [];
+        saveAccounts();
+        updateDisplay();
+        resetForm();
+        showToast('所有数据已清空');
+      }
+    }
+    
+    /**
+     * 更新显示（统计 + 列表）
+     */
+    function updateDisplay() {
+      updateStats();
+      handleSearch(); // 重新应用搜索过滤
+    }
+    
+    /**
+     * 倒计时更新器
+     * 每秒更新一次倒计时显示
+     */
+    function startCountdownUpdater() {
+      setInterval(() => {
+        // 只有当前显示的卡片才需要更新
+        const statusBadges = document.querySelectorAll('.status-badge');
+        let hasChanges = false;
+        
+        statusBadges.forEach(badge => {
+          const card = badge.closest('.account-card');
+          if (!card) return;
+          
+          // 从DOM中获取账号信息，这里简化处理
+          // 实际应用中可以通过data属性存储账号ID
+          const accountName = card.querySelector('.account-name').textContent;
+          const account = accounts.find(acc => acc.accountName === accountName);
+          
+          if (account) {
+            const statusInfo = getCountdownStatus(account.unbanTime);
+            if (badge.textContent !== statusInfo.text) {
+              badge.textContent = statusInfo.text;
+              badge.className = `status-badge ${statusInfo.class}`;
+              hasChanges = true;
+            }
+          }
+        });
+        
+        // 如果有状态变化，更新统计数据
+        if (hasChanges) {
+          updateStats();
+        }
+      }, 1000);
+    }
+    
+    /**
+     * 初始化应用
+     */
+    function initApp() {
+      // 加载数据
+      accounts = loadAccounts();
+      
+      // 设置默认解封时间为明天
+      const tomorrow = new Date();
+      tomorrow.setDate(tomorrow.getDate() + 1);
+      tomorrow.setHours(0, 0, 0, 0);
+      const tomorrowStr = new Date(tomorrow.getTime() - tomorrow.getTimezoneOffset() * 60000)
+        .toISOString().slice(0, 16);
+      elements.unbanTime.value = tomorrowStr;
+      
+      // 绑定事件监听器
+      elements.addBtn.addEventListener('click', addOrUpdateAccount);
+      elements.resetBtn.addEventListener('click', resetForm);
+      elements.sortBtn.addEventListener('click', sortAccounts);
+      elements.exportBtn.addEventListener('click', exportData);
+      elements.importFile.addEventListener('change', importData);
+      elements.clearBtn.addEventListener('click', clearAllData);
+      
+      // 搜索功能
+      elements.searchInput.addEventListener('input', handleSearch);
+      elements.searchClear.addEventListener('click', clearSearch);
+      
+      // 初始化显示
+      updateDisplay();
+      
+      // 启动倒计时更新器
+      startCountdownUpdater();
+      
+      console.log('🎮 游戏账号管理系统初始化完成');
+    }
+    
+    // 页面加载完成后初始化
+    document.addEventListener('DOMContentLoaded', initApp);
+    
+    // 将需要在HTML中调用的函数暴露到全局作用域
+    window.copyToClipboard = copyToClipboard;
+    window.editAccount = editAccount;
+    window.deleteAccount = deleteAccount;
+    window.markAsNormal = markAsNormal;
+  </script>
+</body>
+</html>
